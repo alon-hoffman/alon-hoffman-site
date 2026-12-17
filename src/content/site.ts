@@ -1,6 +1,6 @@
 /** All wording lives in src/content. Components only lay it out. */
 /** Set to true only after reviewing every word about professional work. */
-export const CONTENT_APPROVED = false;
+export const CONTENT_APPROVED = true;
 
 export const PROFILE = {
   name: 'Alon Hoffman',
