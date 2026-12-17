@@ -212,11 +212,6 @@ input[type='color'] { width: 100%; height: 2.25rem; padding: 0; border: 2px soli
 .verdict { margin: 1.25rem 0 0; font: 500 1.3rem/1.3 var(--display); max-width: 60ch; min-height: 2.6em; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin: 1.25rem 0 0; max-width: none; }
-.attempts { list-style: none; padding: 0; margin: 1.5rem 0 0; min-height: 13rem; }
-.attempts li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.15rem 0.75rem; padding: 0.7rem 0; border-top: 1px solid var(--faint); }
-.attempts svg { width: 1.6rem; height: 1.6rem; color: var(--orange-text); grid-row: span 2; }
-.attempts li[data-ok='true'] svg { color: var(--ink); }
-.attempts code { overflow-wrap: anywhere; }
 
 /* Tweak */
 .tweak-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }

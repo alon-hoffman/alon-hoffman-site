@@ -33,10 +33,6 @@ for (const [name, viewport] of sizes) {
   await shot('.sim', 'sim');
   await sim.getByRole('button', { name: 'Pause' }).click();
 
-  const lab = page.locator('.lab');
-  await lab.getByRole('button', { name: 'It never gets it right' }).click();
-  await lab.getByText('Sent to a person').waitFor();
-  await shot('.lab', 'gate');
 
   const tweak = page.locator('.tweak');
   const gravity = tweak.getByRole('slider', { name: /gravity/i });

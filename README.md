@@ -42,7 +42,7 @@ Any static host works too: upload `dist/` (Cloudflare Pages, Netlify, Vercel). A
 | Path | What |
 |---|---|
 | `src/content/` | All copy and data |
-| `src/sim/`, `src/validation/` | The logic behind the two illustrations, unit-tested |
+| `src/sim/` | The logic behind the pipeline illustration, unit-tested |
 | `src/tweak/` | In-memory wrapper around the Let's Tweak resolver |
 | `src/vendor/lets-tweak/` | Unmodified files from the Let's Tweak repo |
 | `cv/` | Source of the downloadable CV |

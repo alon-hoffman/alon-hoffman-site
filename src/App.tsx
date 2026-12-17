@@ -7,7 +7,6 @@ import {
 } from '@phosphor-icons/react';
 import { useInView } from 'motion/react';
 import { useRef, useState, type ReactNode } from 'react';
-import { GateDemo } from './components/GateDemo';
 import { Broom, LaneChart } from './components/LaneChart';
 import { Redacted } from './components/Redacted';
 import { Simulator } from './components/Simulator';
@@ -206,11 +205,10 @@ export function App() {
         <section className="part" aria-label="Public patterns">
           <div className="part-head">
             <p>
-              Built for this site from textbook ideas and synthetic data. Neither one depicts a system I have worked on.
+              Built for this site from textbook ideas and synthetic data. It does not depict a system I have worked on.
             </p>
           </div>
           <Simulator />
-          <GateDemo />
         </section>
 
         <h2 className="band" id="projects">
