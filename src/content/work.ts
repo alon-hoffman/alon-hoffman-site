@@ -89,7 +89,7 @@ export const CASES: CaseFile[] = [
       {
         title: 'The problem',
         body: [
-          'People write rules in natural language. Software needs a precise yes or no. A language model drafts the check, so nothing it writes can be trusted until it has been tested.',
+          'People write rules in natural language. Software needs a precise yes or no. A language model drafts the check, and it is tested before it is used.',
         ],
       },
       {
