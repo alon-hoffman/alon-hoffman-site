@@ -1,60 +1,89 @@
-import { CheckSquareIcon, SquareIcon } from '@phosphor-icons/react';
 import { useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { useStill } from './useStill';
 
-/** Textbook concurrency with made-up jobs: the numbers describe no real system. */
-const JOBS = 24;
-const MS_PER_ROUND = 260;
+export function Broom() {
+  return (
+    <g className="sweep" stroke="currentColor" strokeWidth="4" strokeLinejoin="round">
+      <path d="M-4 21L7 -63Q12 -73 16 -63L5 21Z" fill="white" />
+      <path d="M-9 14Q-10 42 -29 56Q-7 69 22 59L10 14Z" fill="var(--orange)" />
+      <path d="M-13 60L-5 40M5 62L4 45" fill="none" strokeWidth="2.5" />
+      <path d="M-11 14H11V23H-11Z" />
+    </g>
+  );
+}
 
-function Row({ label, lanes, round }: { label: string; lanes: number; round: number }) {
-  const done = Math.min(JOBS, round * lanes);
+const JOBS = 12;
+const MS_PER_ROUND = 520;
+
+function Row({ lanes, round }: { lanes: 1 | 3; round: number }) {
+  // Each broom owns an equal, contiguous strip of floor.
+  const strip = JOBS / lanes;
+  const swept = Math.min(strip, round);
+  const finished = swept === strip;
   return (
     <div className="lane-row">
       <p className="lane-label">
-        <b>{label}</b>
-        <span>{done === JOBS ? 'all done' : `${done} done`}</span>
+        <b>{lanes === 1 ? 'One worker' : 'Three workers'}</b>
+        <span>{finished ? `all done in ${strip} rounds` : `${swept * lanes} / ${JOBS} swept`}</span>
       </p>
       <div className="jobs-line" aria-hidden="true">
         {Array.from({ length: JOBS }, (_, i) => {
-          const Figure = i < done ? CheckSquareIcon : SquareIcon;
-          return <Figure key={i} weight="fill" data-done={i < done} />;
+          const position = i % strip;
+          const here = position === Math.min(swept, strip - 1);
+          return (
+            <svg key={i} viewBox="0 0 84 160" data-done={position < swept}>
+              <path d="M2 135H82V153H2Z" fill="currentColor" />
+              {position >= swept && (
+                <g fill="var(--muted)">
+                  <circle cx="17" cy="124" r="5" />
+                  <circle cx="38" cy="115" r="4" />
+                  <circle cx="57" cy="125" r="6" />
+                </g>
+              )}
+              {here && (
+                <g transform="translate(44 72)" className={finished ? 'parked' : 'sweeping'}>
+                  <Broom />
+                </g>
+              )}
+            </svg>
+          );
         })}
       </div>
     </div>
   );
 }
 
-export function LaneChart() {
+export function LaneChart({ replay, onReplay }: { replay: number; onReplay: () => void }) {
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.4 });
   const still = useStill();
   // Starts finished, so the prerendered page is complete without JavaScript.
   const [round, setRound] = useState(JOBS);
-  const [replay, setReplay] = useState(0);
 
   useEffect(() => {
     if (!seen || still) return;
-    let n = 0;
-    const id = setInterval(() => {
+    let timer: number;
+    function tick(n: number) {
       setRound(n);
-      if (n++ >= JOBS) clearInterval(id);
-    }, MS_PER_ROUND);
-    return () => clearInterval(id);
+      if (n < JOBS) timer = window.setTimeout(() => tick(n + 1), MS_PER_ROUND);
+    }
+    timer = window.setTimeout(() => tick(0), 0);
+    return () => window.clearTimeout(timer);
   }, [seen, still, replay]);
 
   const shown = still ? JOBS : round;
   return (
     <figure className="lanes" ref={ref}>
-      <figcaption className="sr-only">
-        Illustration: the same set of jobs finishes sooner with four workers than with one.
+      <figcaption className="floor-title">
+        Same 12 tiles. One broom or three?
       </figcaption>
-      <Row label="One worker" lanes={1} round={shown} />
-      <Row label="Four workers" lanes={4} round={shown} />
+      <Row lanes={1} round={shown} />
+      <Row lanes={3} round={shown} />
       <p className="key">
-        An illustration of concurrency with made-up jobs, not data from any system.
+        Each broom sweeps one tile per round. Three workers split the floor and work in parallel.
         {!still && (
-          <button type="button" className="link-button" onClick={() => setReplay((r) => r + 1)}>
+          <button type="button" className="link-button" onClick={onReplay}>
             Run it again
           </button>
         )}

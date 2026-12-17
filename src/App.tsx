@@ -8,7 +8,7 @@ import {
 import { useInView } from 'motion/react';
 import { useRef, useState, type ReactNode } from 'react';
 import { GateDemo } from './components/GateDemo';
-import { LaneChart } from './components/LaneChart';
+import { Broom, LaneChart } from './components/LaneChart';
 import { Redacted } from './components/Redacted';
 import { Simulator } from './components/Simulator';
 import { SkaterPlayer } from './components/SkaterPlayer';
@@ -54,10 +54,9 @@ function Contacts() {
   );
 }
 
-function BroomWorkers() {
+function BroomWorkers({ take, onReplay }: { take: number; onReplay: () => void }) {
   const stage = useRef<HTMLDivElement>(null);
   const visible = useInView(stage, { once: true, amount: 0.35 });
-  const [take, replay] = useState(0);
   return (
     <div className="spell" ref={stage}>
       <strong>{HERO.aside}</strong>
@@ -87,12 +86,7 @@ function BroomWorkers() {
         {[222, 312, 402].map((x, i) => (
           <g key={x} transform={`translate(${x} 132)`} className={`worker worker-${i}`}>
             <g className="arrive">
-              <g className="sweep" stroke="currentColor" strokeWidth="4" strokeLinejoin="round">
-                <path d="M-4 21L7 -63Q12 -73 16 -63L5 21Z" fill="white" />
-                <path d="M-9 14Q-10 42 -29 56Q-7 69 22 59L10 14Z" fill="var(--orange)" />
-                <path d="M-13 60L-5 40M5 62L4 45" fill="none" strokeWidth="2.5" />
-                <path d="M-11 14H11V23H-11Z" />
-              </g>
+              <Broom />
               <g className="dust" fill="var(--orange-text)">
                 <use href="#spark" x="-30" y="36" />
                 <circle cx="-19" cy="22" r="3" />
@@ -104,13 +98,15 @@ function BroomWorkers() {
       </svg>
       <div className="spell-caption">
         <span>{HERO.workers}</span>
-        <button type="button" className="button" onClick={() => replay(n => n + 1)}>{HERO.replay}</button>
+        <button type="button" className="button" onClick={onReplay}>{HERO.replay}</button>
       </div>
     </div>
   );
 }
 
 export function App() {
+  const [take, setTake] = useState(0);
+  const replay = () => setTake(n => n + 1);
   return (
     <>
       <a className="skip" href="#main">
@@ -157,10 +153,10 @@ export function App() {
               </a>
             </div>
           </div>
-          <BroomWorkers />
+          <BroomWorkers take={take} onReplay={replay} />
         </section>
 
-        <LaneChart />
+        <LaneChart replay={take} onReplay={replay} />
 
         <h2 className="band" id="work">
           <span>PART 01</span>

@@ -145,8 +145,13 @@ main, footer { max-width: 1600px; margin-inline: auto; border-inline: var(--rule
 .lane-row + .lane-row { border-top: 1px solid var(--faint); }
 .lane-label { margin: 0; display: grid; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; }
 .lane-label b { font: 700 1.4rem/1.1 var(--display); letter-spacing: 0; }
-.jobs-line { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: clamp(2px, 0.35vw, 6px); }
-.jobs-line svg { width: 100%; height: auto; color: var(--faint); }
+.floor-title { font: 600 1.5rem var(--display); }
+.jobs-line .parked, .jobs-line .sweeping { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .sweeping .sweep { animation: brush 520ms ease-in-out; }
+}
+.jobs-line { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2px, 0.35vw, 6px); }
+.jobs-line svg { width: 100%; max-height: 6rem; height: auto; color: var(--faint); }
 .jobs-line svg[data-done='true'] { color: var(--orange-text); }
 .lanes .key { margin: 0.5rem 0 0; max-width: none; color: var(--muted); }
 
