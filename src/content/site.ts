@@ -14,7 +14,9 @@ export const HERO = {
   label: 'BACKEND-FOCUSED FULL-STACK // TYPESCRIPT',
   role: 'Backend-focused full-stack engineer. TypeScript, Node.js and AWS.',
   claim: 'I make slow, fragile backend work fast and dependable.',
-  aside: 'Before software I taught science, so I like showing how things work.',
+  aside: 'I used to be a professional magician. Now I make workers appear on demand.',
+  workers: 'Each broom is a worker. With three, we can sweep three patches of floor at once.',
+  replay: 'Replay',
 };
 
 export const STACK =

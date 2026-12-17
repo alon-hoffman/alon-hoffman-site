@@ -5,7 +5,8 @@ import {
   GithubLogoIcon,
   LinkedinLogoIcon,
 } from '@phosphor-icons/react';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useInView } from 'motion/react';
+import { useRef, useState, type ReactNode } from 'react';
 import { GateDemo } from './components/GateDemo';
 import { LaneChart } from './components/LaneChart';
 import { Redacted } from './components/Redacted';
@@ -25,46 +26,6 @@ function External({ href, children }: { href: string; children: ReactNode }) {
       <ArrowSquareOutIcon aria-hidden="true" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
-  );
-}
-
-function CardTrick() {
-  const [count, setCount] = useState(0);
-  const copy = ABOUT.magic;
-  return (
-    <div className="trick">
-      <p><strong>{copy.intro}</strong></p>
-      <p>{copy.explanation}</p>
-      <svg viewBox="0 0 300 128" aria-hidden="true" key={count}>
-        {(count === 3 ? [60, 150, 240] : [150]).map((x) => (
-          <g key={x} transform={`translate(${x} 82)`}>
-            <g className="trick-hat">
-              <path fill="currentColor" d="M-25 0H25L21 34Q0 41 -21 34Z" />
-              <path fill="var(--orange)" d="M-24 6H24L23 14H-23Z" />
-              <ellipse rx="34" ry="6" fill="currentColor" />
-              <ellipse rx="25" ry="3" fill="var(--muted)" />
-            </g>
-          </g>
-        ))}
-        {Array.from({ length: 6 }, (_, i) => {
-          const x = 45 + i * 42;
-          const target = count === 3 ? 60 + (i % 3) * 90 : 150;
-          return (
-            <g key={i} transform={`translate(${x} 24)`}>
-              <g className={count ? 'trick-card' : undefined}
-                style={{ '--flight': `${target - x}px, 58px`, animationDelay: `${0.3 + Math.floor(i / (count || 1)) * 0.65}s` } as CSSProperties}>
-                <rect x="-13" y="-18" width="26" height="36" fill="white" stroke="currentColor" strokeWidth="1.5" />
-                <path fill={i % 2 ? 'currentColor' : 'var(--orange-text)'} d="M0 -9L6 0 0 9 -6 0Z" />
-              </g>
-            </g>
-          );
-        })}
-      </svg>
-      <button className="button" type="button" onClick={() => setCount(count === 3 ? 1 : 3)}>
-        {count === 3 ? copy.one : copy.three}
-      </button>
-      <p aria-live="polite">{count === 3 ? copy.trio : copy.solo}</p>
-    </div>
   );
 }
 
@@ -93,23 +54,58 @@ function Contacts() {
   );
 }
 
-function Schematic() {
+function BroomWorkers() {
+  const stage = useRef<HTMLDivElement>(null);
+  const visible = useInView(stage, { once: true, amount: 0.35 });
+  const [take, replay] = useState(0);
   return (
-    <div className="schematic" aria-hidden="true">
-      <svg viewBox="0 0 440 440" focusable="false">
-        <circle className="ring ring-outer" cx="220" cy="220" r="210" />
-        <circle className="ring ring-dash" cx="220" cy="220" r="172" />
-        <circle className="ring ring-inner" cx="220" cy="220" r="118" />
-        <circle className="core" cx="220" cy="220" r="4" />
-        <rect className="mark" x="78" y="64" width="12" height="12" />
-        <rect className="mark" x="338" y="330" width="12" height="12" />
-        <rect className="mark-orange" x="382" y="214" width="14" height="14" transform="rotate(45 389 221)" />
+    <div className="spell" ref={stage}>
+      <strong>{HERO.aside}</strong>
+      <svg key={take} className={visible ? 'casting' : ''} viewBox="0 0 460 225" aria-hidden="true">
+        <defs>
+          <path id="spark" d="M0 -11 Q1 -1 9 0 Q1 1 0 11 Q-1 1 -9 0 Q-1 -1 0 -11" />
+        </defs>
+        <circle cx="87" cy="109" r="81" fill="none" stroke="#99a4bb" strokeDasharray="3 5" />
+        <path d="M8 198H452" stroke="currentColor" strokeWidth="2" />
+        {/* A little cloaked apprentice with a crooked hat and a conducting wand. */}
+        <g fill="currentColor">
+          <path d="M66 113Q57 160 18 187Q66 205 116 189L95 115Z" />
+          <path d="M76 137L63 189L99 189L88 137Z" fill="var(--orange)" />
+          <circle cx="82" cy="99" r="27" />
+          <path d="M44 91Q60 58 39 27Q85 40 104 78Q153 75 110 89Q6 112 44 91" />
+          <path d="M48 78L99 69L104 78L45 89Z" fill="var(--orange)" />
+          <use href="#spark" x="66" y="56" fill="white" />
+          <path stroke="white" strokeWidth="5" strokeLinecap="round" d="M84 100v5m12 -6v5" />
+          <path d="M60 120Q82 133 103 114L106 125Q85 144 59 130Z" fill="var(--orange)" />
+          <g className="wand">
+            <path d="M90 133L126 110L137 136L101 151Z" />
+            <path d="M129 121L167 61" stroke="currentColor" strokeWidth="6" />
+            <circle cx="131" cy="119" r="9" fill="white" stroke="currentColor" strokeWidth="3" />
+            <use href="#spark" x="167" y="61" fill="var(--orange)" />
+          </g>
+        </g>
+        {[222, 312, 402].map((x, i) => (
+          <g key={x} transform={`translate(${x} 132)`} className={`worker worker-${i}`}>
+            <g className="arrive">
+              <g className="sweep" stroke="currentColor" strokeWidth="4" strokeLinejoin="round">
+                <path d="M-4 21L7 -63Q12 -73 16 -63L5 21Z" fill="white" />
+                <path d="M-9 14Q-10 42 -29 56Q-7 69 22 59L10 14Z" fill="var(--orange)" />
+                <path d="M-13 60L-5 40M5 62L4 45" fill="none" strokeWidth="2.5" />
+                <path d="M-11 14H11V23H-11Z" />
+              </g>
+              <g className="dust" fill="var(--orange-text)">
+                <use href="#spark" x="-30" y="36" />
+                <circle cx="-19" cy="22" r="3" />
+                <circle cx="-36" cy="15" r="2" />
+              </g>
+            </g>
+          </g>
+        ))}
       </svg>
-      <dl className="spec">
-        <div><dt>SHEET:</dt><dd>01/04</dd></div>
-        <div><dt>SCALE:</dt><dd>1:1</dd></div>
-        <div><dt>MATERIAL:</dt><dd>LOGIC</dd></div>
-      </dl>
+      <div className="spell-caption">
+        <span>{HERO.workers}</span>
+        <button type="button" className="button" onClick={() => replay(n => n + 1)}>{HERO.replay}</button>
+      </div>
     </div>
   );
 }
@@ -152,7 +148,6 @@ export function App() {
             </h1>
             <p className="hero-claim">{HERO.claim}</p>
             <p>{HERO.role}</p>
-            <p>{HERO.aside}</p>
             <div className="hero-actions">
               <a className="button" href="#work">
                 View the files
@@ -162,7 +157,7 @@ export function App() {
               </a>
             </div>
           </div>
-          <Schematic />
+          <BroomWorkers />
         </section>
 
         <LaneChart />
@@ -305,7 +300,6 @@ export function App() {
               {ABOUT.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <CardTrick />
             </div>
             <Timeline />
           </div>
