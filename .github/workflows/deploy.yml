@@ -22,6 +22,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run cv
       - run: npm run check:publish
       - run: npm run check
       - uses: actions/upload-pages-artifact@v3

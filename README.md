@@ -18,7 +18,7 @@ npm run verify     # drives every demo, runs axe, checks outbound links
 npm run shots      # screenshots into docs/screenshots and regenerates public/og.jpg
 ```
 
-`npm run cv` regenerates the downloadable CV from `cv/cv.html`.
+`npm run cv` downloads the public CV from the Google Doc named in `cv/source.json` (it must be shared as "Anyone with the link can view" and contain no phone number or private employer details). `npm run cv:html` is the old offline fallback that renders `cv/cv.html`.
 
 `cv`, `verify` and `shots` use the installed Google Chrome. `verify` also needs the internet (the game is loaded from its own site).
 

@@ -13,8 +13,9 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "check:publish": "node scripts/check-publish.mjs",
     "shots": "node scripts/screenshots.mjs",
-    "cv": "node scripts/make-cv.mjs",
-    "verify": "node scripts/verify.mjs"
+    "cv": "node scripts/fetch-cv.mjs",
+    "verify": "node scripts/verify.mjs",
+    "cv:html": "node scripts/make-cv.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
