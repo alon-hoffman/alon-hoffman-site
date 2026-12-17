@@ -5,7 +5,7 @@ import {
   GithubLogoIcon,
   LinkedinLogoIcon,
 } from '@phosphor-icons/react';
-import type { ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { GateDemo } from './components/GateDemo';
 import { LaneChart } from './components/LaneChart';
 import { Redacted } from './components/Redacted';
@@ -25,6 +25,46 @@ function External({ href, children }: { href: string; children: ReactNode }) {
       <ArrowSquareOutIcon aria-hidden="true" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
+  );
+}
+
+function CardTrick() {
+  const [count, setCount] = useState(0);
+  const copy = ABOUT.magic;
+  return (
+    <div className="trick">
+      <p><strong>{copy.intro}</strong></p>
+      <p>{copy.explanation}</p>
+      <svg viewBox="0 0 300 128" aria-hidden="true" key={count}>
+        {(count === 3 ? [60, 150, 240] : [150]).map((x) => (
+          <g key={x} transform={`translate(${x} 82)`}>
+            <g className="trick-hat">
+              <path fill="currentColor" d="M-25 0H25L21 34Q0 41 -21 34Z" />
+              <path fill="var(--orange)" d="M-24 6H24L23 14H-23Z" />
+              <ellipse rx="34" ry="6" fill="currentColor" />
+              <ellipse rx="25" ry="3" fill="var(--muted)" />
+            </g>
+          </g>
+        ))}
+        {Array.from({ length: 6 }, (_, i) => {
+          const x = 45 + i * 42;
+          const target = count === 3 ? 60 + (i % 3) * 90 : 150;
+          return (
+            <g key={i} transform={`translate(${x} 24)`}>
+              <g className={count ? 'trick-card' : undefined}
+                style={{ '--flight': `${target - x}px, 58px`, animationDelay: `${0.3 + Math.floor(i / (count || 1)) * 0.65}s` } as CSSProperties}>
+                <rect x="-13" y="-18" width="26" height="36" fill="white" stroke="currentColor" strokeWidth="1.5" />
+                <path fill={i % 2 ? 'currentColor' : 'var(--orange-text)'} d="M0 -9L6 0 0 9 -6 0Z" />
+              </g>
+            </g>
+          );
+        })}
+      </svg>
+      <button className="button" type="button" onClick={() => setCount(count === 3 ? 1 : 3)}>
+        {count === 3 ? copy.one : copy.three}
+      </button>
+      <p aria-live="polite">{count === 3 ? copy.trio : copy.solo}</p>
+    </div>
   );
 }
 
@@ -265,6 +305,7 @@ export function App() {
               {ABOUT.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
+              <CardTrick />
             </div>
             <Timeline />
           </div>
