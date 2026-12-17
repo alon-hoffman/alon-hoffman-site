@@ -256,3 +256,21 @@ footer h2 { font-size: clamp(2rem, 4.8vw, 4.2rem); font-weight: 800; letter-spac
   .timeline li { grid-template-columns: minmax(0, 1fr); }
   .years { grid-column: 1; }
 }
+
+.trick { border-top: 2px solid var(--ink); margin-top: 1.5rem; padding-top: 1rem; }
+.trick svg { display: block; width: 100%; max-width: 24rem; margin: 1rem auto; }
+.trick .button { display: block; margin: auto; }
+.trick p:last-child { text-align: center; font: bold 0.9rem/1.5 var(--mono); margin-top: 0.75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .trick-hat { animation: conjure 300ms ease-out; }
+  .trick-card { animation: vanish 600ms ease-in both; }
+  @keyframes conjure {
+    from { transform: scale(0); }
+    75% { transform: scale(1.12); }
+  }
+  @keyframes vanish {
+    from { transform: none; }
+    35% { transform: translateY(-4px) rotate(12deg); }
+    to { transform: translate(var(--flight)) scale(0); }
+  }
+}
